@@ -152,6 +152,7 @@ python3 -m http.server 8000
 ```
 
 Frontend runs on:
+###DONT FORGET TO CHANGE API_URL in index.html to your ec2 IP
 
 ```
 http://<EC2_PUBLIC_IP>:8000
