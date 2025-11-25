@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineReview - Your Movie Journal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .auth-container, .main-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .auth-container {
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #333;
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-danger {
+            background: #ff4757;
+            color: white;
+            padding: 8px 16px;
+            width: auto;
+            font-size: 14px;
+        }
+
+        .btn-logout {
+            background: #ff6b6b;
+            color: white;
+            padding: 10px 20px;
+            width: auto;
+            margin-bottom: 20px;
+        }
+
+        .toggle-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #667eea;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .toggle-link:hover {
+            text-decoration: underline;
+        }
+
+        .user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            color: white;
+        }
+
+        .review-form {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .review-form h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .movie-title {
+            font-size: 1.5em;
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .movie-info {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 1.5em;
+            margin: 10px 0;
+        }
+
+        .review-text {
+            color: #555;
+            line-height: 1.6;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .error {
+            background: #ff4757;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .success {
+            background: #2ecc71;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .theater-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-right: 10px;
+        }
+
+        .genre-badge {
+            display: inline-block;
+            background: #764ba2;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎬 CineReview</h1>
+            <p>Your Personal Movie Review Journal</p>
+        </div>
+
+        <!-- Authentication Section -->
+        <div id="authSection" class="auth-container">
+            <div id="errorMsg" class="error hidden"></div>
+            <div id="successMsg" class="success hidden"></div>
+
+            <!-- Login Form -->
+            <div id="loginForm">
+                <h2 style="text-align: center; margin-bottom: 30px; color: #333;">Welcome Back</h2>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="loginUsername" placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password">
+                </div>
+                <button class="btn btn-primary" onclick="login()">Login</button>
+                <div class="toggle-link" onclick="toggleAuth()">Don't have an account? Register</div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="hidden">
+                <h2 style="text-align: center; margin-bottom: 30px; color: #333;">Create Account</h2>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="regUsername" placeholder="Choose a username">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" placeholder="Choose a password">
+                </div>
+                <button class="btn btn-primary" onclick="register()">Register</button>
+                <div class="toggle-link" onclick="toggleAuth()">Already have an account? Login</div>
+            </div>
+        </div>
+
+        <!-- Main Application Section -->
+        <div id="mainSection" class="main-container hidden">
+            <div class="user-info">
+                <h2>Welcome, <span id="currentUser"></span>! 👋</h2>
+                <button class="btn btn-logout" onclick="logout()">Logout</button>
+            </div>
+
+            <!-- Add Review Form -->
+            <div class="review-form">
+                <h2>Add New Movie Review</h2>
+                <div id="reviewError" class="error hidden"></div>
+                <div id="reviewSuccess" class="success hidden"></div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Movie Title *</label>
+                        <input type="text" id="movieTitle" placeholder="e.g., The Shawshank Redemption">
+                    </div>
+                    <div class="form-group">
+                        <label>Director</label>
+                        <input type="text" id="director" placeholder="e.g., Frank Darabont">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Release Date</label>
+                        <input type="date" id="releaseDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Date Watched</label>
+                        <input type="date" id="watchedDate">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Genre</label>
+                        <select id="genre">
+                            <option value="">Select Genre</option>
+                            <option value="Action">Action</option>
+                            <option value="Comedy">Comedy</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Horror">Horror</option>
+                            <option value="Sci-Fi">Sci-Fi</option>
+                            <option value="Romance">Romance</option>
+                            <option value="Thriller">Thriller</option>
+                            <option value="Documentary">Documentary</option>
+                            <option value="Animation">Animation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Theater Experience</label>
+                        <select id="theaterExperience">
+                            <option value="">Select Experience</option>
+                            <option value="IMAX">IMAX</option>
+                            <option value="3D">3D</option>
+                            <option value="4DX">4DX</option>
+                            <option value="Standard">Standard</option>
+                            <option value="Home">Home/Streaming</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Rating (1-5 Stars) *</label>
+                    <select id="rating">
+                        <option value="">Select Rating</option>
+                        <option value="5">⭐⭐⭐⭐⭐ (5 Stars - Masterpiece)</option>
+                        <option value="4">⭐⭐⭐⭐ (4 Stars - Great)</option>
+                        <option value="3">⭐⭐⭐ (3 Stars - Good)</option>
+                        <option value="2">⭐⭐ (2 Stars - Fair)</option>
+                        <option value="1">⭐ (1 Star - Poor)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Review</label>
+                    <textarea id="reviewText" placeholder="Share your thoughts about the movie..."></textarea>
+                </div>
+
+                <button class="btn btn-primary" onclick="addReview()">Submit Review</button>
+            </div>
+
+            <!-- Reviews List -->
+            <h2 style="margin-bottom: 20px; color: #333;">Your Movie Reviews</h2>
+            <div id="reviewsList" class="reviews-grid"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://52.66.210.222:5000/api';
+        let currentUser = null;
+
+        // Check if user is logged in on page load
+        window.onload = async () => {
+            try {
+                const response = await fetch(`${API_URL}/user`, {
+                    credentials: 'include'
+                });
+                if (response.ok) {
+                    const user = await response.json();
+                    currentUser = user;
+                    showMainSection();
+                    loadReviews();
+                }
+            } catch (error) {
+                console.log('Not logged in');
+            }
+        };
+
+        function toggleAuth() {
+            document.getElementById('loginForm').classList.toggle('hidden');
+            document.getElementById('registerForm').classList.toggle('hidden');
+            hideMessages();
+        }
+
+        function hideMessages() {
+            document.getElementById('errorMsg').classList.add('hidden');
+            document.getElementById('successMsg').classList.add('hidden');
+            document.getElementById('reviewError').classList.add('hidden');
+            document.getElementById('reviewSuccess').classList.add('hidden');
+        }
+
+        function showError(message, section = 'auth') {
+            const errorElement = section === 'auth' ? 
+                document.getElementById('errorMsg') : 
+                document.getElementById('reviewError');
+            errorElement.textContent = message;
+            errorElement.classList.remove('hidden');
+            setTimeout(() => errorElement.classList.add('hidden'), 5000);
+        }
+
+        function showSuccess(message, section = 'auth') {
+            const successElement = section === 'auth' ? 
+                document.getElementById('successMsg') : 
+                document.getElementById('reviewSuccess');
+            successElement.textContent = message;
+            successElement.classList.remove('hidden');
+            setTimeout(() => successElement.classList.add('hidden'), 3000);
+        }
+
+        async function register() {
+            const username = document.getElementById('regUsername').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+
+            if (!username || !email || !password) {
+                showError('All fields are required');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    currentUser = data.user;
+                    showMainSection();
+                    loadReviews();
+                } else {
+                    showError(data.error);
+                }
+            } catch (error) {
+                showError('Registration failed. Please try again.');
+            }
+        }
+
+        async function login() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!username || !password) {
+                showError('Username and password are required');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    currentUser = data.user;
+                    showMainSection();
+                    loadReviews();
+                } else {
+                    showError(data.error);
+                }
+            } catch (error) {
+                showError('Login failed. Please try again.');
+            }
+        }
+
+        async function logout() {
+            try {
+                await fetch(`${API_URL}/logout`, {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                currentUser = null;
+                document.getElementById('authSection').classList.remove('hidden');
+                document.getElementById('mainSection').classList.add('hidden');
+                document.getElementById('loginUsername').value = '';
+                document.getElementById('loginPassword').value = '';
+            } catch (error) {
+                console.error('Logout failed:', error);
+            }
+        }
+
+        function showMainSection() {
+            document.getElementById('authSection').classList.add('hidden');
+            document.getElementById('mainSection').classList.remove('hidden');
+            document.getElementById('currentUser').textContent = currentUser.username;
+        }
+
+        async function addReview() {
+            const movieTitle = document.getElementById('movieTitle').value;
+            const rating = document.getElementById('rating').value;
+
+            if (!movieTitle || !rating) {
+                showError('Movie title and rating are required', 'review');
+                return;
+            }
+
+            const reviewData = {
+                movie_title: movieTitle,
+                director: document.getElementById('director').value,
+                release_date: document.getElementById('releaseDate').value || null,
+                watched_date: document.getElementById('watchedDate').value || null,
+                genre: document.getElementById('genre').value || null,
+                rating: parseInt(rating),
+                theater_experience: document.getElementById('theaterExperience').value || null,
+                review_text: document.getElementById('reviewText').value || null
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/reviews`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify(reviewData)
+                });
+
+                if (response.ok) {
+                    showSuccess('Review added successfully!', 'review');
+                    clearReviewForm();
+                    loadReviews();
+                } else {
+                    const data = await response.json();
+                    showError(data.error, 'review');
+                }
+            } catch (error) {
+                showError('Failed to add review. Please try again.', 'review');
+            }
+        }
+
+        function clearReviewForm() {
+            document.getElementById('movieTitle').value = '';
+            document.getElementById('director').value = '';
+            document.getElementById('releaseDate').value = '';
+            document.getElementById('watchedDate').value = '';
+            document.getElementById('genre').value = '';
+            document.getElementById('rating').value = '';
+            document.getElementById('theaterExperience').value = '';
+            document.getElementById('reviewText').value = '';
+        }
+
+        async function loadReviews() {
+            try {
+                const response = await fetch(`${API_URL}/reviews`, {
+                    credentials: 'include'
+                });
+
+                if (response.ok) {
+                    const reviews = await response.json();
+                    displayReviews(reviews);
+                }
+            } catch (error) {
+                console.error('Failed to load reviews:', error);
+            }
+        }
+
+        function displayReviews(reviews) {
+            const reviewsList = document.getElementById('reviewsList');
+            
+            if (reviews.length === 0) {
+                reviewsList.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">No reviews yet. Add your first movie review!</p>';
+                return;
+            }
+
+            reviewsList.innerHTML = reviews.map(review => `
+                <div class="review-card">
+                    <div class="review-header">
+                        <div>
+                            <div class="movie-title">${review.movie_title}</div>
+                            ${review.director ? `<div class="movie-info">Directed by ${review.director}</div>` : ''}
+                            ${review.release_date ? `<div class="movie-info">Released: ${new Date(review.release_date).toLocaleDateString()}</div>` : ''}
+                        </div>
+                        <button class="btn btn-danger" onclick="deleteReview(${review.id})">Delete</button>
+                    </div>
+                    
+                    <div class="stars">${'⭐'.repeat(review.rating)}</div>
+                    
+                    <div style="margin: 10px 0;">
+                        ${review.theater_experience ? `<span class="theater-badge">${review.theater_experience}</span>` : ''}
+                        ${review.genre ? `<span class="genre-badge">${review.genre}</span>` : ''}
+                    </div>
+                    
+                    ${review.watched_date ? `<div class="movie-info">Watched on: ${new Date(review.watched_date).toLocaleDateString()}</div>` : ''}
+                    
+                    ${review.review_text ? `<div class="review-text">${review.review_text}</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        async function deleteReview(id) {
+            if (!confirm('Are you sure you want to delete this review?')) return;
+
+            try {
+                const response = await fetch(`${API_URL}/reviews/${id}`, {
+                    method: 'DELETE',
+                    credentials: 'include'
+                });
+
+                if (response.ok) {
+                    loadReviews();
+                }
+            } catch (error) {
+                console.error('Failed to delete review:', error);
+            }
+        }
+    </script>
+</body>
+</html>
